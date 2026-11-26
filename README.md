@@ -65,7 +65,8 @@ rupam-portfolio/
     │   ├── favicon.svg
     │   └── sprite.svg          # brand + UI icons (GitHub, LinkedIn, WhatsApp…)
     └── images/
-        ├── hero/               # rupam-hero.webp/.jpg, rupam-avatar.jpg, og-image.jpg
+        ├── hero/               # developer-designer2.png
+        ├── rupam-avatar.jpg    # contact portrait
         ├── work/               # real design work from the 2026 design portfolio + 00-design-reel.jpg
         └── code/               # project screenshots / previews + 00-code-reel.jpg
 ```
