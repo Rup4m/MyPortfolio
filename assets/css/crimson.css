@@ -1,0 +1,66 @@
+/* Crimson / graphite visual layer. Existing layout and behavior remain intact. */
+:root {
+  --paper: #dedede; --paper-2: #d0d0d0; --ink: #171516; --ink-soft: #555052;
+  --line: rgba(23,21,22,.18); --card: #eaeaea; --glass: rgba(222,222,222,.92);
+  --black: #141213; --paper-fixed: #dedede;
+  --dark: #120e0f; --dark-2: #211719; --on-dark: #f2eeee; --on-dark-soft: #b9aeb0;
+  --line-dark: rgba(242,238,238,.18);
+  --yellow: #f59b96; --red: #ac192a; --pink: #d99b9e;
+  --teal: #b31e30; --teal-strong: #901426; --navy: #3f2429;
+  --print-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.12' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+  --print-scratches: repeating-linear-gradient(0deg, transparent 0 67px, rgba(130,110,110,.055) 67px 68px, transparent 68px 103px);
+}
+html.theme-dark {
+  --paper: #171314; --paper-2: #251c1e; --ink: #f0eded; --ink-soft: #c3b8ba;
+  --line: rgba(240,237,237,.17); --card: #231a1c; --glass: rgba(23,19,20,.9);
+  --dark: #100c0d; --dark-2: #211719; --red: #ff777e; --teal: #ff858b;
+}
+body, .intro, .cv, .hire, .dev-show, .toolbox, .contact, .works-cta, .switch__layer, .dintro {
+  background-image: var(--print-grain), var(--print-scratches);
+}
+[data-theme="dark"], .switch__layer--dark, .dintro--code {
+  --red: #ff777e; --teal: #ff858b; --teal-strong: #a71b2d;
+}
+.tk-prop { color: #f6a0a5; } .tk-fn { color: #e4d8d9; }
+.dev-card__preview:hover .browser { box-shadow: 0 60px 100px -30px rgba(180,25,43,.35); }
+.field textarea:focus, .field input:focus { border-color: var(--teal); background: rgba(180,25,43,.08); }
+.wcard__cat--design, .wcard__cat--ui, .wcard__cat--code { background: rgba(172,25,42,.12); color: #921626; }
+html.theme-dark .wcard__cat--design, html.theme-dark .wcard__cat--ui, html.theme-dark .wcard__cat--code { background: rgba(255,119,126,.16); color: #ffadb0; }
+.hero { --teal: #b31e30; color: var(--black); }
+.hero__media {
+  inset: 10vh auto auto 50%; translate: -50% 0;
+  width: min(80vw, 142vh); height: auto; aspect-ratio: 16 / 9;
+  background: #171213;
+}
+.hero__media picture { display: block; width: 100%; height: 100%; }
+.hero__img { object-fit: contain; object-position: center; }
+.hero__canvas { opacity: .14; }
+.hero::before { background: linear-gradient(to bottom, rgba(222,222,222,.88), rgba(222,222,222,0)); }
+.hero__chip { background: rgba(222,222,222,.85); }
+.hero-skills-wrap { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hero-skills {
+  position: absolute; top: 60%; width: 30%; transform: translateX(-50%);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem .45rem;
+  font: 600 clamp(.65rem, .85vw, .95rem)/1.25 var(--f-mono);
+}
+.hero-skills--dev { left: 23%; color: #171516; }
+.hero-skills--design { left: 77%; color: #ffe7e7; }
+.hero-skills li { padding: .25em .48em; border: 1px solid currentColor; background: rgba(222,222,222,.8); }
+.hero-skills--design li { background: rgba(36,4,8,.82); }
+.js .hero-skills li { opacity: 0; transform: translateY(12px); }
+html.is-loaded .hero-skills li {
+  animation: skill-entrance .65s var(--ease-out) both;
+  animation-delay: calc(1.05s + var(--skill-index,0) * .13s);
+}
+@keyframes skill-entrance { to { opacity: 1; transform: none; } }
+@media (max-width: 767px) {
+  .hero__media { inset: auto; translate: none; width: 94%; height: auto; aspect-ratio: auto; margin: 5.5rem auto 0; }
+  .hero__media picture { height: auto; aspect-ratio: 16 / 9; }
+  .hero-skills-wrap { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: linear-gradient(90deg,#dedede 50%,#39070d 50%); padding: .65rem .4rem 1rem; }
+  .hero-skills { position: static; transform: none; width: auto; align-content: start; font-size: .68rem; gap: .3rem; }
+  .hero__bottom { margin-top: .75rem; }
+  .hero__img { object-position: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-skills li, html.is-loaded .hero-skills li { animation: none; opacity: 1; transform: none; }
+}

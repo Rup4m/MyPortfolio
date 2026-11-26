@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rupam Debnath — Graphic Designer &amp; Web Developer</title>
   <meta name="description" content="Rupam Debnath is a graphic designer and web developer. Posters, branding and UI design — plus fast, accessible websites and mobile apps. Hire me for design, web or app projects.">
-  <meta name="theme-color" content="#f4f3ef">
+  <meta name="theme-color" content="#dedede">
   <meta name="author" content="Rupam Debnath">
 
   <meta property="og:type" content="website">
@@ -15,8 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/images/hero/rupam-hero.webp" type="image/webp" media="(min-width: 768px)">
-  <link rel="preload" as="image" href="assets/images/hero/rupam-hero-mobile.webp" type="image/webp" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="assets/images/hero/developer-designer.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,6 +56,7 @@
   <script src="assets/js/page-transition.js" defer></script>
   <script src="assets/js/preloader.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/crimson.css">
 </head>
 
 <body>
@@ -166,13 +166,23 @@
     <section class="hero" id="top" data-hero data-theme="light">
       <div class="hero__media" data-hero-media>
         <picture>
-          <!-- Phones: portrait poster · Tablets & desktops: wide banner -->
-          <source media="(max-width: 767px)" srcset="assets/images/hero/rupam-hero-mobile.webp" type="image/webp" width="941" height="1672">
-          <source media="(max-width: 767px)" srcset="assets/images/hero/rupam-hero-mobile.jpg" type="image/jpeg" width="941" height="1672">
-          <source srcset="assets/images/hero/rupam-hero.webp" type="image/webp">
-          <img class="hero__img" src="assets/images/hero/rupam-hero.jpg" width="1670" height="941" fetchpriority="high"
-               alt="Rupam Debnath in sunglasses — one side painted in colourful brush strokes as a designer, the other side clean as a coder.">
+          <img class="hero__img" src="assets/images/hero/developer-designer.png" width="1536" height="864" fetchpriority="high" alt="Rupam Debnath in sunglasses, split into a grayscale Developer side and a crimson Designer side.">
         </picture>
+        <div class="hero-skills-wrap">
+          <ul class="hero-skills hero-skills--dev" aria-label="Developer skills">
+            <li style="--skill-index:0">Web Dev</li>
+            <li style="--skill-index:1">React</li>
+            <li style="--skill-index:2">TypeScript</li>
+            <li style="--skill-index:3">Java</li>
+            <li style="--skill-index:4">C#</li>
+            <li style="--skill-index:5">C++</li>
+          </ul>
+          <ul class="hero-skills hero-skills--design" aria-label="Designer skills">
+            <li style="--skill-index:0">Canva</li>
+            <li style="--skill-index:1">Adobe Photoshop</li>
+            <li style="--skill-index:2">Illustrator</li>
+          </ul>
+        </div>
       </div>
       <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
 
@@ -377,7 +387,7 @@
             <span class="dintro__stroke dintro__glyph" style="--c:var(--teal);--x:-26;--y:-24;--r:-10;--w:10;--dx:-60;--dy:-40"><i>&lt;/&gt;</i></span>
             <span class="dintro__stroke dintro__glyph" style="--c:var(--yellow);--x:24;--y:-28;--r:8;--w:8;--dx:55;--dy:-45"><i>{ }</i></span>
             <span class="dintro__stroke dintro__glyph" style="--c:var(--red);--x:28;--y:24;--r:-6;--w:9;--dx:60;--dy:45"><i>=&gt;</i></span>
-            <span class="dintro__stroke dintro__glyph" style="--c:#79a8ff;--x:-28;--y:24;--r:10;--w:8;--dx:-55;--dy:50"><i>( )</i></span>
+            <span class="dintro__stroke dintro__glyph" style="--c:#e7b3b3;--x:-28;--y:24;--r:10;--w:8;--dx:-55;--dy:50"><i>( )</i></span>
             <span class="dintro__stroke dintro__glyph" style="--c:var(--teal);--x:0;--y:36;--r:-4;--w:6;--dx:0;--dy:60"><i>;</i></span>
             <span class="dintro__stroke dintro__glyph" style="--c:var(--pink);--x:2;--y:-38;--r:6;--w:7;--dx:10;--dy:-60"><i>[ ]</i></span>
           </div>

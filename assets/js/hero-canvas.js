@@ -10,12 +10,12 @@
   var RD = window.RD;
 
   var COLORS = [
-    [244, 180, 0],   // yellow
-    [232, 72, 59],   // red
-    [20, 163, 154],  // teal
-    [242, 160, 160], // pink
-    [56, 182, 201],  // cyan
-    [27, 35, 80]     // navy
+    [170, 170, 170],   // yellow
+    [180, 15, 28],   // red
+    [105, 10, 18],  // teal
+    [190, 80, 80], // pink
+    [145, 145, 145],  // cyan
+    [30, 12, 14]     // navy
   ];
 
   RD.heroCanvas = {
@@ -76,7 +76,7 @@
         ctx.lineWidth = 1;
         var lines = 14;
         for (var l = 0; l < lines; l++) {
-          ctx.strokeStyle = 'rgba(20,163,154,' + (0.05 + (l / lines) * 0.12).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(150,22,32,' + (0.05 + (l / lines) * 0.12).toFixed(3) + ')';
           ctx.beginPath();
           for (var px = 0; px <= w; px += 16) {
             var nx = px / w;
