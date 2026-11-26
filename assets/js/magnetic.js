@@ -21,10 +21,10 @@
           var x = e.clientX - (r.left + r.width / 2);
           var y = e.clientY - (r.top + r.height / 2);
           el.style.transition = 'transform 0.25s cubic-bezier(0.33, 1, 0.68, 1)';
-          el.style.transform = 'translate3d(' + (x * STRENGTH).toFixed(1) + 'px,' + (y * STRENGTH).toFixed(1) + 'px,0)';
+          el.style.transform = 'translate3d(' + Math.max(-6,Math.min(6,x * STRENGTH)).toFixed(1) + 'px,' + Math.max(-6,Math.min(6,y * STRENGTH)).toFixed(1) + 'px,0)';
           if (inner) {
             inner.style.transition = el.style.transition;
-            inner.style.transform = 'translate3d(' + (x * INNER).toFixed(1) + 'px,' + (y * INNER).toFixed(1) + 'px,0)';
+            inner.style.transform = 'translate3d(' + Math.max(-6,Math.min(6,x * INNER)).toFixed(1) + 'px,' + Math.max(-6,Math.min(6,y * INNER)).toFixed(1) + 'px,0)';
           }
         });
 

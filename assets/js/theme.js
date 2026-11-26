@@ -23,7 +23,7 @@
           var label = RD.qs('[data-theme-label]', t);
           if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
         });
-        if (meta) meta.setAttribute('content', dark ? '#141112' : '#dedede');
+        if (meta) meta.setAttribute('content', '#5E0704');
       }
 
       toggles.forEach(function (t) {

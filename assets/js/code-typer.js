@@ -38,6 +38,7 @@
       if (RD.reducedMotion || !('IntersectionObserver' in window)) { renderAll(); return; }
 
       function type() {
+        target.innerHTML = '';
         var t = 0, c = 0, span = null;
         (function step() {
           if (t >= CODE.length) return;
