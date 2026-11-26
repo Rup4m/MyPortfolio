@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>All works — Rupam Debnath</title>
   <meta name="description" content="Every project by Rupam Debnath: graphic design, UI design and development — websites, APIs and mobile apps.">
-  <meta name="theme-color" content="#dedede">
+  <meta name="theme-color" content="#E9E9E7">
   <meta property="og:title" content="All works — Rupam Debnath">
   <meta property="og:image" content="assets/images/hero/og-image.jpg">
 
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Condensed:ital,wght@0,700;1,700;1,800&display=swap">
 
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -46,10 +46,13 @@
   <script src="assets/js/clock.js" defer></script>
   <script src="assets/js/page-transition.js" defer></script>
   <script src="assets/js/main.js" defer></script>
-  <link rel="stylesheet" href="assets/css/crimson.css">
+  <link rel="stylesheet" href="assets/css/crimson.css?v=print-2">
+  <script src="assets/js/print-design.js?v=2" defer></script>
 </head>
 
 <body class="page-works">
+  <div class="print-progress" aria-hidden="true"></div>
+  <div class="print-film" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="curtain" data-curtain aria-hidden="true"><span class="curtain__label" data-curtain-label>All works</span></div>
@@ -170,6 +173,7 @@
       </div>
     </section>
 
+    <div class="identity-band identity-band--dark" aria-hidden="true"><div class="identity-band__track"><span>DEVELOPER — DESIGNER — DEVELOPER — DESIGNER — DEVELOPER — DESIGNER — DEVELOPER — DESIGNER — </span><span>DEVELOPER — DESIGNER — DEVELOPER — DESIGNER — DEVELOPER — DESIGNER — DEVELOPER — DESIGNER — </span></div></div>
     <section class="works-cta" data-theme="dark">
       <div class="container works-cta__inner">
         <p class="eyebrow eyebrow--cool">Like what you see?</p>
@@ -180,6 +184,7 @@
         </div>
       </div>
       <footer class="footer container">
+        <a class="footer__work" href="index.html#contact">LET’S WORK</a>
         <div class="footer__meta">
           <div><span class="footer__label">Version</span><span>2026 © Edition</span></div>
           <div><span class="footer__label">Local time</span><span><span data-clock>--:--</span> GMT+6</span></div>
