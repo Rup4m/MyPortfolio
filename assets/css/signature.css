@@ -1,0 +1,85 @@
+/* Signature layer. The original engines and content are retained. */
+:root{--sig-red:#E1140A;--sig-bone:#F3EFE9;--sig-ash:#C9BFB8}
+html,body{background:#5E0704}
+body{color:var(--sig-bone)}
+.hero,.hero__media{background:#5E0704}
+.hero__meta{display:flex;justify-content:center;margin-bottom:.5rem}
+.hero__chip{background:#160201;color:#F3EFE9;border:1px solid #C9BFB8;backdrop-filter:none}
+.hero__chip--role{display:none}
+.hero__pulse,.hero__pulse::after{background:#E1140A}
+.hero-signature{font-size:clamp(2rem,7vw,7rem);line-height:1.15;letter-spacing:var(--name-track,.015em)}
+.signature-outline{color:transparent;-webkit-text-stroke:1.2px #F3EFE9;text-shadow:none}
+.header.print-scrolled{background:#160201}
+.header .logo__mark{background:#160201;color:#F3EFE9;border:1px solid #C9BFB8}
+.logo-dot{color:#E1140A}
+.nav__link--cta{background:transparent!important;color:#F3EFE9!important;border:1px solid #F3EFE9}
+.duality-toggle{flex:none;white-space:nowrap;border:1px solid #C9BFB8;padding:.45rem .65rem;background:#160201;color:#C9BFB8;font:700 .72rem/1.2 var(--f-mono);margin-right:.5rem}
+html[data-duality="dev"] .duality-toggle span:first-child,html[data-duality="des"] .duality-toggle span:last-child{color:#fff;text-decoration:underline;text-decoration-color:#E1140A;text-underline-offset:4px}
+.duality-wipe{position:fixed;inset:0;z-index:1200;pointer-events:none;visibility:hidden}
+.duality-wipe::before,.duality-wipe::after{content:"";position:absolute;inset:0 50% 0 0;background:#160201 var(--scratch);transform:scaleX(0);transform-origin:right}
+.duality-wipe::after{inset:0 0 0 50%;transform-origin:left}
+.duality-wipe.is-running{visibility:visible}
+.duality-wipe.is-running::before,.duality-wipe.is-running::after{animation:duality-wipe .9s cubic-bezier(.645,.045,.355,1) both}
+@keyframes duality-wipe{0%,100%{transform:scaleX(0)}45%,55%{transform:scaleX(1)}}
+html[data-duality="dev"] .print-frame::after{background:none;content:"{ }";font:700 1rem/1 var(--f-mono);color:#F3EFE9;text-align:right}
+html[data-duality="dev"] .design-show,html[data-duality="dev"] .intro,html[data-duality="dev"] .hire{background-image:var(--scratch),repeating-linear-gradient(0deg,transparent 0 35px,rgba(225,20,10,.1) 35px 36px),repeating-linear-gradient(90deg,transparent 0 35px,rgba(225,20,10,.1) 35px 36px)}
+.tile-inspect{display:block;min-height:1.4em;color:#C9BFB8;font:500 .68rem/1.4 var(--f-mono);overflow-wrap:anywhere;opacity:0}
+.dproj:hover .tile-inspect,.dproj:focus-within .tile-inspect,.wcard:hover .tile-inspect,.wcard:focus-within .tile-inspect{opacity:1}
+html[data-duality="des"] .tile-inspect{font-family:var(--f-display);font-style:italic;font-size:.95rem}
+.artboard-handles{position:absolute;inset:3px;pointer-events:none;z-index:7;border:1px solid #F3EFE9;opacity:0}
+.artboard-handles i{position:absolute;width:7px;height:7px;background:#F3EFE9;transform:translate(-50%,-50%)}
+html[data-duality="des"] .dproj__media:hover .artboard-handles,html[data-duality="des"] .dproj__media:focus-visible .artboard-handles,html[data-duality="des"] .wcard__media:hover .artboard-handles,html[data-duality="des"] .wcard__media:focus-visible .artboard-handles{opacity:1}
+.dproj__media,.wcard__media{position:relative}
+.dproj__media::before{content:none!important}
+.dproj__clip img,.dintro__frame img,.wcard__media img,.browser__shot,.lightbox__img,.list-preview img{filter:none!important;mix-blend-mode:normal!important}
+.dintro__veil{display:none}
+.dproj__media:hover .dproj__clip{transform:scale(1.04)}
+.identity-band{font-size:clamp(2.5rem,9vw,9rem);line-height:1.2;padding:.36em 0;min-height:1.5em;overflow-x:clip;overflow-y:visible}
+.identity-band__track{align-items:center;padding:.12em 0;line-height:1.25}
+.identity-band__group{min-width:100vw;flex:none;padding-right:.15em;line-height:1.25}
+.identity-band__group b{padding-right:.15em;line-height:1.25}
+.identity-cross{overflow-x:clip;overflow-y:visible;background:#160201;padding:1.4rem 0;position:relative}
+.identity-cross .identity-band{width:106%;margin-left:-3%;transform:rotate(-2deg)}
+.identity-cross .identity-band+ .identity-band{transform:rotate(2deg);margin-top:-.12em}
+.identity-cross .identity-band--reverse .identity-band__track{animation:signature-reverse 38s linear infinite}
+@keyframes signature-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.identity-band--reverse:hover .identity-band__track{animation-play-state:paused}
+.signature-badge{position:absolute;right:clamp(.7rem,3vw,3rem);bottom:clamp(1rem,4vw,4rem);width:clamp(72px,10vw,126px);aspect-ratio:1;z-index:8;background:#160201;border:1px solid #C9BFB8;border-radius:50%;display:grid;place-items:center;color:#F3EFE9}
+.signature-badge svg{width:100%;height:100%;animation:badge-turn 40s linear infinite;fill:currentColor;font:600 9px var(--f-mono);letter-spacing:.5px}
+.signature-badge i{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;background:#E1140A}
+@keyframes badge-turn{to{transform:rotate(360deg)}}
+.print-heading[data-print-number] .print-number{opacity:.11}
+.print-heading .line{overflow:visible}
+.signature-edge{position:absolute;z-index:2;right:.3rem;top:35%;writing-mode:vertical-rl;font:500 .63rem var(--f-mono);letter-spacing:.15em;color:#C9BFB8;pointer-events:none}
+.intro,.hire,.cv{position:relative}
+.timeline__item{background:#3A0402;border-left:1px solid #E1140A;padding:1rem 1rem 1.5rem;margin-bottom:.6rem}
+.dev-card{position:relative}
+.terminal-path{display:block;color:#C9BFB8;font:500 .75rem var(--f-mono);overflow-wrap:anywhere}
+.terminal-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.terminal-outline rect{fill:none;stroke:#E1140A;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s cubic-bezier(.16,1,.3,1)}
+.dev-card:hover .terminal-outline rect,.dev-card:focus-within .terminal-outline rect{stroke-dashoffset:0}
+.dev-card .chips li{animation-delay:calc(var(--tag-i,0)*45ms)!important}
+.footer__work{transform:skewX(var(--footer-skew,0deg))}
+.wa-float::after{border-color:#E1140A}
+.form select,.field select,.browser,.browser__bar,.code-window,.nav__drop,.lightbox__figure,.menu__panel{background-color:#160201;color:#F3EFE9}
+.form select option{background:#3A0402;color:#F3EFE9}
+.hero-seam__red{transform:translateX(var(--red-offset,0px))}
+.hero-role-labels span{transform:scale(var(--dev-scale,1))}
+.hero-role-labels span+span{transform:scale(var(--des-scale,1))}
+.print-film{opacity:.035;pointer-events:none}
+@media(min-width:1025px) and (prefers-reduced-motion:no-preference){
+.design-show.signature-pinned{padding:0;position:relative}
+.signature-pinned .design-show__grid{position:sticky;top:0;min-height:100vh;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:clip;gap:1rem;padding-block:4rem}
+.signature-pinned .design-show__panel{order:-1;flex:none}
+.signature-pinned .panel-sticky{position:static;display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;align-items:end}
+.signature-pinned .design-show__title{font-size:clamp(2rem,4vw,4rem)}
+.signature-pinned .design-show__panel .panel__text{display:none}
+.signature-pinned .design-show__gallery{display:flex;align-items:center;gap:2rem;will-change:transform;width:max-content}
+.signature-pinned .dproj{flex:0 0 min(55vw,760px);width:min(55vw,760px);margin:0;transform:scale(.92);transform-origin:center}
+.signature-pinned .dproj.signature-current{transform:scale(1)}
+.signature-pinned .dproj__clip{height:min(42vh,420px);aspect-ratio:auto}
+.signature-pinned .dproj__clip img{width:100%;height:100%;object-fit:contain;transform:none!important}
+.signature-pinned .panel__now{display:grid}
+}
+@media(max-width:767px){.duality-toggle{font-size:.65rem;padding:.35rem;margin-right:0}.header__right{gap:.3rem}.signature-badge{bottom:7rem}.hero__meta{margin-bottom:.25rem}.hero__chip{font-size:.62rem;padding:.3rem .45rem}.hero-signature{font-size:clamp(1.7rem,8vw,3.4rem)}.signature-edge{display:none}.identity-cross{padding:1rem 0}.hero-seam__red{transform:none}.tile-inspect{opacity:1}}
+@media(prefers-reduced-motion:reduce){.duality-wipe.is-running::before,.duality-wipe.is-running::after,.signature-badge svg,.identity-cross .identity-band--reverse .identity-band__track{animation:none}.hero-signature,.footer__work,.hero-seam__red{transform:none;letter-spacing:normal}.terminal-outline rect{transition:none}.print-film{animation:none}}

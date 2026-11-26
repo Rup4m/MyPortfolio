@@ -192,7 +192,7 @@ main {position:relative;z-index:1}
 .dproj__cap strong {background-image:linear-gradient(#E1140A,#E1140A);background-repeat:no-repeat;background-position:0 100%;background-size:0 2px}
 .dproj:hover .dproj__cap strong {background-size:100% 2px}
 .dproj__media {overflow:hidden}
-.dproj__media:hover::before {content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:var(--scratch);opacity:.25;animation:scratch-sweep .65s ease-out both}
+.dproj__media:hover::before {content:none}
 @keyframes scratch-sweep {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 100%)}}
 .wcard--design,.wcard--ui,.wcard--code,.svc,.more-card,.form {background:#3A0402;color:#F3EFE9;--ink:#F3EFE9;--ink-soft:#C9BFB8;--line:rgba(201,191,184,.65);border-color:#C9BFB8}
 .svc {border:1px solid #F3EFE9}
