@@ -22,9 +22,11 @@
     init: function () {
       var canvas = RD.qs('[data-hero-canvas]');
       if (!canvas || !canvas.getContext) return;
+      // The current theme hides this canvas; avoid rendering invisible pixels.
+      if (getComputedStyle(canvas).opacity === '0' || getComputedStyle(canvas).display === 'none') return;
       var ctx = canvas.getContext('2d');
       var hero = canvas.parentElement;
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var dpr = Math.min(window.devicePixelRatio || 1, RD.finePointer ? 1.5 : 1);
       var w = 0, h = 0;
       var visible = true;
       var mouse = { x: 0.5, y: 0.5, sx: 0.5, sy: 0.5 };
@@ -74,7 +76,7 @@
 
         // Flowing line mesh (bottom right, like the wave in the banner)
         ctx.lineWidth = 1;
-        var lines = 14;
+        var lines = RD.finePointer ? 14 : 8;
         for (var l = 0; l < lines; l++) {
           ctx.strokeStyle = 'rgba(150,22,32,' + (0.05 + (l / lines) * 0.12).toFixed(3) + ')';
           ctx.beginPath();
