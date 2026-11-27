@@ -252,3 +252,10 @@ main {position:relative;z-index:1}
 @media (hover: none), (pointer: coarse) {
   .print-film { animation: none; transform: none; }
 }
+
+/* Touch intro: compositor-friendly zoom, no animated clipping or blend passes. */
+.dintro--lightweight .dintro__frame { clip-path:none; transform:scale(.76,.4); transform-origin:center; will-change:transform; }
+.dintro--lightweight .dintro__title { mix-blend-mode:normal; color:#F3EFE9; text-shadow:0 2px 8px #160201; }
+.dintro--lightweight .dintro__stroke i { -webkit-mask-image:none; mask-image:none; }
+.dintro--lightweight .dintro__stage { background-image:none; box-shadow:none; }
+.dintro--lightweight { height:240vh; height:240svh; }
