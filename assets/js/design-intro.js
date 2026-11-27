@@ -42,10 +42,22 @@
         el.classList.add('is-inview');
       }
 
-      var last = -1;
+      var last = -1, lastY = NaN, visible = true;
+      var stage = RD.qs('.dintro__stage', el);
+      var mobile = !RD.finePointer;
+      var lastStroke = -1;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting;
+          lastY = NaN;
+        }, { rootMargin: '150px 0px' }).observe(el);
+      }
+      if (mobile) el.classList.add('dintro--lightweight');
       function update() {
+        if (!visible || lastY === window.scrollY) return;
+        lastY = window.scrollY;
         var r = el.getBoundingClientRect();
-        var vh = window.innerHeight;
+        var vh = stage.clientHeight;
         var vw = window.innerWidth;
         if (r.bottom < 0 || r.top > vh) return;
         var range = r.height - vh;
@@ -57,19 +69,24 @@
         var portrait = vw < vh;
         var insetY = (portrait ? 30 : 29) * (1 - e);
         var insetX = (portrait ? 12 : 33) * (1 - e);
-        frame.style.clipPath = 'inset(' + insetY.toFixed(2) + '% ' + insetX.toFixed(2) + '% round ' + (28 * (1 - e)).toFixed(1) + 'px)';
+        if (mobile) {
+          frame.style.transform = 'scale(' + (1 - insetX * .02).toFixed(4) + ',' + (1 - insetY * .02).toFixed(4) + ')';
+        } else {
+          frame.style.clipPath = 'inset(' + insetY.toFixed(2) + '% ' + insetX.toFixed(2) + '% round ' + (28 * (1 - e)).toFixed(1) + 'px)';
+        }
         img.style.transform = 'translate3d(0,' + (-p * 9).toFixed(2) + '%,0) scale(' + (1.32 - 0.32 * e).toFixed(3) + ')';
 
         left.style.transform = 'translate3d(' + (-e * 62).toFixed(2) + 'vw,0,0)';
         right.style.transform = 'translate3d(' + (e * 62).toFixed(2) + 'vw,0,0)';
 
         var s = ease(RD.clamp(p / 0.5, 0, 1));
-        for (var i = 0; i < strokes.length; i++) {
+        if (s !== lastStroke) for (var i = 0; i < strokes.length; i++) {
           var d = strokes[i];
           d.el.style.transform = 'translate(-50%,-50%) translate(' + (d.x + d.dx * s).toFixed(2) + 'vw,' + (d.y + d.dy * s).toFixed(2) + 'vh) rotate(' + (d.r * (1 + s * 2)).toFixed(2) + 'deg)';
           d.el.style.opacity = (1 - s).toFixed(3);
         }
 
+        lastStroke = s;
         veil.style.opacity = RD.clamp((e - 0.55) / 0.45, 0, 1).toFixed(3);
         var c = RD.clamp((p - 0.7) / 0.16, 0, 1);
         caption.style.opacity = c.toFixed(3);
@@ -78,6 +95,6 @@
       }
 
       RD.ticker.add(update);
-      RD.onResize(function () { last = -1; });
+      RD.onResize(function () { last = -1; lastY = NaN; });
   }
 })();
