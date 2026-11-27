@@ -247,3 +247,8 @@ main {position:relative;z-index:1}
 @media(hover:hover) and (pointer:fine){.cursor__ring {color:var(--cursor-print,#F3EFE9)}.cursor__dot,html.ui-dark .cursor__dot {background:var(--cursor-print,#F3EFE9)}}
 @media(max-width:767px){.hero-role-labels span,.hero-role-labels span+span {background:#160201;color:#F3EFE9}.hero-signature {font-size:clamp(2rem,8vw,3.4rem)}.print-edge {display:none}.header.print-scrolled .header__inner{padding-block:.75rem}.identity-band{font-size:clamp(3rem,9vw,9rem)}}
 @media(prefers-reduced-motion:reduce){.print-film,.print-heading.print-inview,.dev-card:hover .chips li,.dproj__media:hover::before,.print-flip,.loader-latin,.loader-bangla{animation:none}.loader-latin{clip-path:none}.loader-bangla{display:none}.process::before{transform:none;transition:none}}
+
+/* Static scratch texture on touch screens avoids continuous full-screen repaint. */
+@media (hover: none), (pointer: coarse) {
+  .print-film { animation: none; transform: none; }
+}
