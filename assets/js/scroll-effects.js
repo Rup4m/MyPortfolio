@@ -104,13 +104,15 @@
     var y = window.scrollY;
     var i, r, item;
     var theme = document.documentElement.classList.contains('theme-dark');
-    if (!dirty && y === lastScroll && theme === lastTheme && !marquees.length) return;
+    if (!dirty && y === lastScroll && theme === lastTheme) {
+      animateMarquees(dt, scroll); return;
+    }
     lastScroll = y; lastTheme = theme; dirty = false;
 
     /* ---- READ ---- */
     var pReads = parallaxEls.map(function (p) { return p.parent.getBoundingClientRect(); });
     var iReads = parallaxImgs.map(function (p) { return p.wrap.getBoundingClientRect(); });
-    var mReads = marquees.map(function (m) { return m.el.getBoundingClientRect(); });
+    
     var sReads = scrubs.map(function (s) { return s.el.getBoundingClientRect(); });
     var swRect = sw ? sw.el.getBoundingClientRect() : null;
     var themeReads = themeSections.map(function (t) { return t.getBoundingClientRect(); });
@@ -148,19 +150,7 @@
       parallaxImgs[i].img.style.transform = 'translate3d(0,' + shift.toFixed(2) + 'px,0) scale(1.15)';
     }
 
-    // Marquees — speed up with scroll velocity, flip with scroll direction
-    if (!RD.reducedMotion) {
-      var boost = Math.min(Math.abs(scroll.velocity) * 0.18, 10);
-      for (i = 0; i < marquees.length; i++) {
-        item = marquees[i];
-        if (!inView(mReads[i], 50) || !item.width) continue;
-        var dir = item.speed > 0 ? 1 : -1;
-        item.x -= (Math.abs(item.speed) + boost) * dir * scroll.direction * dt;
-        if (item.x <= -item.width) item.x += item.width;
-        if (item.x > 0) item.x -= item.width;
-        item.track.style.transform = 'translate3d(' + item.x.toFixed(2) + 'px,0,0)';
-      }
-    }
+    animateMarquees(dt, scroll);
 
     // Scrubbed statement: words light up as you read
     for (i = 0; i < scrubs.length; i++) {
@@ -173,7 +163,8 @@
       var n = s.words.length;
       for (var w = 0; w < n; w++) {
         var o = RD.clamp(sp * n - w, 0, 1);
-        s.words[w].style.setProperty('--o', (0.18 + o * 0.82).toFixed(3));
+        var value = (0.18 + o * 0.82).toFixed(3);
+        if (s.words[w]._rdOpacity !== value) { s.words[w]._rdOpacity = value; s.words[w].style.setProperty('--o', value); }
       }
     }
 
@@ -210,6 +201,16 @@
     root.classList.toggle('ui-dark', dark);
   }
 
+  function animateMarquees(dt, scroll) {
+    if (RD.reducedMotion) return;
+    var boost = Math.min(Math.abs(scroll.velocity) * .18, 10);
+    marquees.forEach(function(m) {
+      if (!m.visible || !m.width) return;
+      m.x -= (Math.abs(m.speed) + boost) * (m.speed > 0 ? 1 : -1) * scroll.direction * dt;
+      m.x = ((m.x % m.width) + m.width) % m.width - m.width;
+      m.track.style.transform = 'translate3d(' + m.x.toFixed(2) + 'px,0,0)';
+    });
+  }
   RD.effects = {
     init: function () {
       RD.qsa('[data-parallax]').forEach(function (el) {
@@ -225,6 +226,7 @@
       contactEl = RD.qs('#contact');
 
       setupMarquees();
+      marquees.forEach(function(m){ m.visible=true; if ('IntersectionObserver' in window) new IntersectionObserver(function(e){m.visible=e[0].isIntersecting;}).observe(m.el); });
       setupScrubs();
       setupSwitch();
       setupShowcases();

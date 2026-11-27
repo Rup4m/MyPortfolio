@@ -259,3 +259,11 @@ main {position:relative;z-index:1}
 .dintro--lightweight .dintro__stroke i { -webkit-mask-image:none; mask-image:none; }
 .dintro--lightweight .dintro__stage { background-image:none; box-shadow:none; }
 .dintro--lightweight { height:240vh; height:240svh; }
+
+/* Motion v5: uniform scale preserves image geometry. */
+.dintro--lightweight .dintro__frame {transform:scale(.48);}
+.dintro:not(.dintro--active) .dintro__frame,.dintro:not(.dintro--active) .dintro__frame img,.dintro:not(.dintro--active) .dintro__stroke,.dintro:not(.dintro--active) .dintro__title span {will-change:auto;}
+html[data-motion-quality=lite] .print-film {animation:none;transform:none;}
+html[data-motion-quality=lite] .dintro__stroke i {-webkit-mask-image:none;mask-image:none;}
+html[data-motion-quality=lite] .dintro__title {mix-blend-mode:normal;color:#F3EFE9;}
+@media(prefers-reduced-motion:reduce){.dintro__stroke i{transition:none;}}

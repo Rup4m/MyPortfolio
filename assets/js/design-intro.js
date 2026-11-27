@@ -42,26 +42,32 @@
         el.classList.add('is-inview');
       }
 
-      var last = -1, lastY = NaN, visible = true;
+      var last = -1, progress = null, target = 0, lastY = NaN, visible = true;
+      var top = 0, range = 1, vw = 0, vh = 0, dirty = true;
       var stage = RD.qs('.dintro__stage', el);
       var mobile = !RD.finePointer;
       var lastStroke = -1;
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
           visible = entries[0].isIntersecting;
-          lastY = NaN;
+          lastY = NaN; dirty = true; progress = null;
+          el.classList.toggle('dintro--active', visible);
         }, { rootMargin: '150px 0px' }).observe(el);
       }
       if (mobile) el.classList.add('dintro--lightweight');
-      function update() {
-        if (!visible || lastY === window.scrollY) return;
-        lastY = window.scrollY;
-        var r = el.getBoundingClientRect();
-        var vh = stage.clientHeight;
-        var vw = window.innerWidth;
-        if (r.bottom < 0 || r.top > vh) return;
-        var range = r.height - vh;
-        var p = range > 0 ? RD.clamp(-r.top / range, 0, 1) : 0;
+      function update(dt) {
+        if (!visible) return;
+        var y = window.scrollY;
+        if (dirty) {
+          var r = el.getBoundingClientRect();
+          top = r.top + y; vh = stage.clientHeight; vw = window.innerWidth;
+          range = Math.max(1, r.height - vh); dirty = false; lastY = NaN;
+        }
+        if (lastY !== y) { target = RD.clamp((y - top) / range, 0, 1); lastY = y; }
+        if (progress === null || RD.reducedMotion || Math.abs(target - progress) > .25) progress = target;
+        else progress += (target - progress) * RD.damp(.38, dt);
+        if (Math.abs(target - progress) < .0005) progress = target;
+        var p = progress;
         if (Math.abs(p - last) < 0.0004) return;
         last = p;
 
@@ -70,7 +76,7 @@
         var insetY = (portrait ? 30 : 29) * (1 - e);
         var insetX = (portrait ? 12 : 33) * (1 - e);
         if (mobile) {
-          frame.style.transform = 'scale(' + (1 - insetX * .02).toFixed(4) + ',' + (1 - insetY * .02).toFixed(4) + ')';
+          frame.style.transform = 'scale(' + (0.48 + 0.52 * e).toFixed(4) + ')';
         } else {
           frame.style.clipPath = 'inset(' + insetY.toFixed(2) + '% ' + insetX.toFixed(2) + '% round ' + (28 * (1 - e)).toFixed(1) + 'px)';
         }
@@ -95,6 +101,16 @@
       }
 
       RD.ticker.add(update);
-      RD.onResize(function () { last = -1; lastY = NaN; });
+      function invalidate() { dirty = true; last = -1; lastY = NaN; }
+      RD.onResize(invalidate);
+      window.addEventListener('load', invalidate);
+      if (document.fonts) document.fonts.ready.then(invalidate);
+      if ('ResizeObserver' in window) new ResizeObserver(invalidate).observe(el);
+      if ('IntersectionObserver' in window) {
+        var prefetch = new IntersectionObserver(function(entries) {
+          if (!entries[0].isIntersecting) return;
+          img.loading = 'eager'; if (img.decode) img.decode().catch(function(){}); prefetch.disconnect();
+        }, {rootMargin:'900px 0px'}); prefetch.observe(el);
+      }
   }
 })();
