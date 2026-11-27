@@ -21,6 +21,7 @@
   var heroContent = [];
   var waFloat = null;
   var contactEl = null;
+  var lastScroll = NaN, dirty = true, lastTheme = '';
 
   function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function inView(r, margin) { return r.bottom > -margin && r.top < vh + margin; }
@@ -91,6 +92,7 @@
   }
 
   function measure() {
+    dirty = true;
     vw = window.innerWidth;
     vh = window.innerHeight;
     marquees.forEach(function (m) { m.width = m.group.offsetWidth; });
@@ -101,6 +103,9 @@
     var scroll = RD.scroll.state;
     var y = window.scrollY;
     var i, r, item;
+    var theme = document.documentElement.classList.contains('theme-dark');
+    if (!dirty && y === lastScroll && theme === lastTheme && !marquees.length) return;
+    lastScroll = y; lastTheme = theme; dirty = false;
 
     /* ---- READ ---- */
     var pReads = parallaxEls.map(function (p) { return p.parent.getBoundingClientRect(); });
@@ -224,7 +229,7 @@
       setupSwitch();
       setupShowcases();
 
-      if (RD.reducedMotion) {
+      if (RD.reducedMotion || !RD.finePointer) {
         // No parallax drift; the switch still follows the scrollbar directly
         parallaxEls = [];
         parallaxImgs = [];
